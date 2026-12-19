@@ -1,4 +1,4 @@
-# Diabetes Classification — MLOps Assignment 1
+# Diabetes Classification — MLOps
 
 A machine learning classification project that predicts diabetes using Scikit-learn. The project demonstrates a complete ML workflow, including data preprocessing, class balancing with SMOTE, model training, evaluation, and dataset/model versioning using DVC.
 
@@ -266,7 +266,7 @@ DVC generates `.dvc` metadata files alongside tracked artifacts. These metadata 
 ### Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/rayzzcoder/diabetes-mlops
 cd diabetes-mlops
 ```
 
