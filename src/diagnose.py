@@ -1,6 +1,15 @@
-
+import sys
+from pathlib import Path
 import pandas as pd
 import joblib
+
+# Save all printed output to a report file
+report_path = Path("results/diagnosis_report.txt")
+report_path.parent.mkdir(parents=True, exist_ok=True)
+
+report_file = open(report_path, "w", encoding="utf-8")
+original_stdout = sys.stdout
+sys.stdout = report_file
 
 from sklearn.metrics import confusion_matrix
 
@@ -63,3 +72,9 @@ print(
     .drop("diabetes")
     .sort_values(ascending=False)
 )
+
+# Restore terminal output and close report
+sys.stdout = original_stdout
+report_file.close()
+
+print(f"\nDiagnostic report saved to: {report_path}")

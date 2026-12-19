@@ -1,0 +1,5 @@
+outs:
+- md5: 15617e4ac01b6ad812cf98891fbd642a
+  size: 1290
+  hash: md5
+  path: diagnosis_report.txt
