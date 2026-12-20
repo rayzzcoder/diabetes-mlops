@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MinMaxScaler
@@ -54,6 +55,11 @@ scaler = MinMaxScaler()
 
 X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
+
+# Save fitted scaler for deployment
+joblib.dump(scaler, "models/minmax_scaler.pkl")
+
+print("Fitted scaler saved successfully!")
 
 # Convert scaled arrays back to DataFrames
 X_train_scaled = pd.DataFrame(

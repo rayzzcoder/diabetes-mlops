@@ -148,15 +148,21 @@ Three Scikit-learn classifiers are trained using the SMOTE-balanced training dat
 - Random state: 42
 - Parallel processing: Enabled
 
-### Saved Models
+### Saved Models and Preprocessing Artifacts
 
-The trained models are saved using Joblib:
+The trained classification models and fitted preprocessing scaler are saved using Joblib.
 
+**Trained Models:**
 - `models/logistic_regression.pkl`
 - `models/decision_tree.pkl`
 - `models/random_forest.pkl`
 
-All three model artifacts are tracked using DVC.
+**Preprocessing Artifact:**
+- `models/minmax_scaler.pkl`
+
+The Min-Max scaler is fitted on the original training features and saved during preprocessing. The same fitted scaler can be loaded later to transform new input data before passing it to a trained model.
+
+All model artifacts and the fitted scaler are tracked using DVC. Their corresponding `.dvc` metadata files are maintained in Git.
 
 ## 6. Model Evaluation
 
@@ -237,8 +243,9 @@ diabetes-mlops/
 ├── models/
 │   ├── logistic_regression.pkl.dvc
 │   ├── decision_tree.pkl.dvc
-│   └── random_forest.pkl.dvc
-│
+│   ├── random_forest.pkl.dvc
+│   └── minmax_scaler.pkl.dvc
+|
 ├── notebooks/
 │   └── diabetes_classification.ipynb
 │
